@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# Local deployment, editor, and diagnostic files
+.vercel/
+.DS_Store
+*.log
+*.pem
+*.key
+design-reference.webp

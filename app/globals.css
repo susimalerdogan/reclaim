@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+  include: button;
+  logs: false;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-instrument-serif);
+  --color-canvas: var(--color-base-100);
+  --color-surface: var(--color-base-200);
+  --color-subtle-surface: var(--color-base-300);
+  --color-ink: var(--color-base-content);
+  --color-muted-ink: var(--reclaim-muted-ink);
+  --color-forest: var(--color-primary);
+  --color-on-forest: var(--color-primary-content);
+  --color-sage: var(--color-accent);
+  --color-divider: var(--reclaim-divider);
+  --color-control-border: var(--reclaim-control-border);
+  --color-error: var(--reclaim-error);
+  --color-focus: var(--reclaim-focus);
+}
+
+:focus-visible {
+  outline: 2px solid var(--reclaim-focus);
+  outline-offset: 3px;
+}
+
+.bg-forest :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+:root {
+  color-scheme: light;
+  --color-base-100: #f5f3ef;
+  --color-base-200: #fff;
+  --color-base-300: #eae7e2;
+  --color-base-content: #171a17;
+  --color-primary: #0b291c;
+  --color-primary-content: #f5f3ef;
+  --color-accent: #b3cbaa;
+  --reclaim-muted-ink: #565f55;
+  --reclaim-control-border: #858b80;
+  --reclaim-divider: #dcddd5;
+  --reclaim-focus: #285640;
+  --reclaim-lime: #dce7a0;
+  --chart-entertainment: #285640;
+  --chart-productivity: #b3cbaa;
+  --chart-creative: #e9b44c;
+  --chart-education: #85a49a;
+  --chart-wellness: #d29d86;
+  --chart-storage: #c9c1de;
+  --reclaim-error: #b83b3b;
+}
+
+@layer components {
+  .icon-control {
+    @apply btn btn-ghost size-11 min-h-11 rounded-[10px] border-transparent bg-transparent p-0 text-ink shadow-none hover:bg-subtle-surface;
+  }
+
+  .primary-action {
+    @apply btn min-h-11 rounded-[10px] border-transparent bg-forest px-3.5 text-xs font-bold text-on-forest shadow-none hover:bg-focus;
+  }
+}
+
+.brand-mark {
+  display: grid;
+  gap: 2px;
+  grid-template: repeat(2, 9px) / repeat(2, 9px);
+  transform: rotate(-12deg);
+}
+
+.brand-mark i {
+  background: currentColor;
+  border-radius: 1px 5px 1px 5px;
+}
+
+.brand-mark i:nth-child(2), .brand-mark i:nth-child(3) {
+  opacity: .53;
+}
+
+.ledger-art {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(55%, 230px);
+  height: 170px;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(135deg, transparent 12%, black 68%, black 85%, transparent);
+}
+
+.ledger-art i {
+  position: absolute;
+  top: calc(-48px + var(--index) * 8px);
+  right: calc(-70px + var(--index) * 8px);
+  width: 168px;
+  height: 168px;
+  border: 1px solid #b3cbaa39;
+  transform: rotate(42deg);
+  border-radius: 37px 1px;
+}
+
+.period-value {
+  animation: reveal-value 200ms ease-out both;
+}
+
+@keyframes reveal-value {
+  from { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.financial-figure {
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.screen-enter { animation: screen-enter 200ms ease-out both; }
+.toast-enter { animation: reveal-value 200ms ease-out both; }
+
+@keyframes screen-enter { from { transform: translateY(2px); } }
+
+.primary-action, .icon-control {
+  transition: background-color 120ms ease, color 120ms ease, scale 120ms ease;
+}
+
+.primary-action:active, .icon-control:active { scale: .98; }
